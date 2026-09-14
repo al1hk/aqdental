@@ -1,172 +1,136 @@
-import { motion } from "motion/react";
-import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef } from "react";
+import { Star, CheckCircle } from "lucide-react";
 
 const testimonials = [
   {
     id: 1,
-    name: "Sarah M.",
-    role: "Cosmetic Patient",
-    image: "https://i.pravatar.cc/150?img=5",
-    text: "I've always been anxious about dental visits, but the team at AQ's Dental completely changed that. The aesthetic results are beyond my expectations! My veneers look incredibly natural.",
+    name: "Sarah Mansoor",
+    treatment: "Porcelain Veneers & Smile Makeover",
+    location: "Verified Patient",
+    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
+    quote: "I've always suffered from intense dental anxiety, but the tranquil ambiance and gentle hands at the clinic completely changed my perspective. My veneers look astonishingly natural, not artificially opaque. Truly world-class!",
     rating: 5,
   },
   {
     id: 2,
-    name: "James L.",
-    role: "Orthodontics",
-    image: "https://i.pravatar.cc/150?img=11",
-    text: "State-of-the-art facility and incredibly professional staff. My Invisalign treatment was seamless from start to finish. They explained every step clearly.",
+    name: "Imran Sheikh",
+    treatment: "Clear Aligners Therapy",
+    location: "Verified Patient",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
+    quote: "From the initial 3D digital scan to the final retainer, the orthodontic team was remarkable. My teeth were completely aligned in 9 months without any metal brackets. Highly recommend!",
     rating: 5,
   },
   {
     id: 3,
-    name: "Emily R.",
-    role: "General Dentistry",
-    image: "https://i.pravatar.cc/150?img=9",
-    text: "The best dental clinic in the city. The environment is so relaxing, and the doctors are incredibly gentle. I actually look forward to my checkups now!",
+    name: "Dr. Ayesha Tariq",
+    treatment: "Dental Implant & Crown",
+    location: "Verified Patient",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop",
+    quote: "As a physician myself, sterile clinical rigor was my highest requirement. The sterilization standards here are impeccable. The implant procedure was virtually painless and felt like a normal filling.",
     rating: 5,
   },
   {
     id: 4,
-    name: "Michael T.",
-    role: "Implantology",
-    image: "https://i.pravatar.cc/150?img=12",
-    text: "After losing a tooth, I was devastated. The implant procedure here was painless, and the new tooth matches perfectly. Truly life-changing work.",
+    name: "Kamran Zuberi",
+    treatment: "Laser Enamel Whitening",
+    location: "Verified Patient",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
+    quote: "Did the in-clinic whitening right before an important family celebration. Zero tooth sensitivity during or after, and my teeth lightened by at least 6 shades in under an hour. Outstanding service!",
     rating: 5,
   },
   {
     id: 5,
-    name: "Jessica W.",
-    role: "Teeth Whitening",
-    image: "https://i.pravatar.cc/150?img=4",
-    text: "I came in for a whitening session before my wedding, and the results were stunning. The staff made me feel like a VIP the entire time.",
+    name: "Zainab Farooq",
+    treatment: "Pediatric & Preventive Care",
+    location: "Verified Patient",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop",
+    quote: "My 7-year-old was terrified of dentists due to a prior bad experience. The pediatric team made her giggle throughout the visit. She actually asked when we can go back to the clinic!",
     rating: 5,
   }
 ];
 
 export default function Testimonials() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      const { current } = scrollRef;
-      const scrollAmount = direction === 'left' ? -400 : 400;
-      current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
+  // Duplicated list for seamless infinite loop
+  const marqueeItems = [...testimonials, ...testimonials];
 
   return (
-    <section id="reviews" className="px-6 py-24 md:px-12 lg:px-24 bg-white overflow-hidden">
-      <div className="max-w-[1400px] mx-auto relative">
-        <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-          className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16"
-        >
-          <div>
-            <motion.div variants={itemVariants} className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-full bg-brand-light flex items-center justify-center text-brand-dark shadow-sm">
-                <Star className="w-5 h-5 fill-current" />
-              </div>
-              <span className="text-sm font-semibold text-brand-blue uppercase tracking-widest">Patient Stories</span>
-            </motion.div>
-            <motion.h2 variants={itemVariants} className="text-[2.5rem] md:text-[4rem] font-light text-slate-900 max-w-2xl leading-[1.05] tracking-tight">
-              Real smiles, <br/>
-              <span className="font-medium text-brand-dark">real experiences.</span>
-            </motion.h2>
+    <section id="reviews" className="py-28 bg-[#F5F2EC] border-b border-[#E8E2D9] overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 mb-16">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <span className="w-8 h-px bg-brand-accent"></span>
+            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-brand-accent">
+              Verified Patient Experiences
+            </span>
+            <span className="w-8 h-px bg-brand-accent"></span>
           </div>
-          
-          {/* Desktop Navigation Controls */}
-          <motion.div variants={itemVariants} className="hidden md:flex items-center gap-4 pb-4">
-            <button 
-              onClick={() => scroll('left')} 
-              className="w-14 h-14 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-brand-dark hover:text-white hover:border-brand-dark hover:shadow-lg transition-all duration-300"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button 
-              onClick={() => scroll('right')} 
-              className="w-14 h-14 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-brand-dark hover:text-white hover:border-brand-dark hover:shadow-lg transition-all duration-300"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </motion.div>
-        </motion.div>
 
-        <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-          ref={scrollRef}
-          className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-12 pt-4 items-stretch [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-        >
-          {testimonials.map((testimonial) => (
-            <motion.div 
-              key={testimonial.id}
-              variants={itemVariants} 
-              className="w-[85vw] md:w-[400px] shrink-0 snap-start bg-[#F8FAFC] rounded-[2rem] p-8 md:p-10 flex flex-col relative overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 min-h-[380px]"
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-[#0B192C] leading-[1.12] tracking-tight mb-4">
+            Authentic stories from patients who entrust us with{" "}
+            <span className="font-fraunces-italic font-normal text-brand-accent">
+              their radiant smiles.
+            </span>
+          </h2>
+          <p className="text-slate-500 text-xs uppercase tracking-widest font-medium">
+            Hover over any review to pause the stream
+          </p>
+        </div>
+      </div>
+
+      {/* Seamless Marquee Loop Track with Subtle Side Fades */}
+      <div className="relative w-full overflow-hidden">
+        {/* Left & Right Soft Fade Vignettes */}
+        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#F5F2EC] to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#F5F2EC] to-transparent z-10 pointer-events-none"></div>
+
+        {/* Marquee Track */}
+        <div className="animate-marquee flex gap-8 px-4 py-4">
+          {marqueeItems.map((item, index) => (
+            <div 
+              key={`${item.id}-${index}`}
+              className="w-[320px] sm:w-[420px] shrink-0 bg-white border border-[#E8E2D9] p-8 md:p-9 flex flex-col justify-between hover:border-[#0B192C] hover:shadow-xl transition-all duration-300 select-none"
             >
-              <Quote className="absolute top-8 right-8 w-24 h-24 text-brand-blue/5 -rotate-12" />
-              
-              <div className="flex gap-1 text-[#F59E0B] mb-8 relative z-10">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-current" />
-                ))}
+              <div>
+                {/* Rating & Treatment */}
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <div className="flex gap-1 text-[#EAB308]">
+                    {[...Array(item.rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-current" />
+                    ))}
+                  </div>
+                  <span className="text-[11px] font-semibold text-brand-accent uppercase tracking-wider">
+                    {item.treatment}
+                  </span>
+                </div>
+
+                <p className="font-fraunces text-slate-800 text-base md:text-lg leading-relaxed mb-8 italic font-light">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
               </div>
-              
-              <p className="text-slate-700 text-lg leading-relaxed font-sans mb-10 relative z-10 flex-1">
-                "{testimonial.text}"
-              </p>
-              
-              <div className="flex items-center gap-4 relative z-10 mt-auto pt-6 border-t border-slate-200/60">
+
+              {/* Patient Attribution */}
+              <div className="flex items-center gap-4 pt-6 border-t border-[#EFEAE2]">
                 <img 
-                  src={testimonial.image} 
-                  alt={testimonial.name} 
-                  className="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm"
+                  src={item.image} 
+                  alt={item.name} 
+                  className="w-11 h-11 rounded-none object-cover border border-[#E8E2D9]"
                   loading="lazy"
                 />
                 <div>
-                  <h4 className="font-semibold text-slate-900">{testimonial.name}</h4>
-                  <p className="text-sm text-slate-500">{testimonial.role}</p>
+                  <div className="flex items-center gap-1.5">
+                    <h4 className="font-semibold text-sm text-[#0B192C]">{item.name}</h4>
+                    <CheckCircle className="w-3.5 h-3.5 text-brand-accent shrink-0" />
+                  </div>
+                  <p className="text-xs text-slate-500">{item.location}</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
-
-        {/* Mobile Navigation Controls */}
-        <div className="flex items-center justify-center gap-4 mt-2 md:hidden">
-          <button 
-            onClick={() => scroll('left')} 
-            className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-brand-dark hover:text-white transition-all duration-300"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          <button 
-            onClick={() => scroll('right')} 
-            className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-brand-dark hover:text-white transition-all duration-300"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
         </div>
       </div>
     </section>
   );
 }
+
+

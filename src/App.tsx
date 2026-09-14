@@ -17,18 +17,18 @@ import { Toaster } from "sonner";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-brand-bg font-sans text-slate-800 selection:bg-brand-blue/20">
+    <div className="min-h-screen w-full overflow-x-hidden relative bg-[#FAF9F6] font-sans text-slate-800 selection:bg-brand-accent/30 selection:text-[#0B192C]">
       <Toaster position="top-center" richColors />
       <Header />
       <main>
-        <div id="home"><Hero /></div>
-        <div id="about"><About /></div>
-        <div id="services"><Services /></div>
-        <div id="doctors"><Team /></div>
+        <Hero />
+        <About />
+        <Services />
+        <Team />
         <ModernDentistry />
         <Testimonials />
-        <div id="faq"><FAQ /></div>
-        <div id="book"><CTA /></div>
+        <FAQ />
+        <CTA />
       </main>
       <Footer />
     </div>

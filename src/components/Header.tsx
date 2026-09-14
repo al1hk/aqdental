@@ -1,4 +1,4 @@
-import { Menu, X, Phone, Clock, MapPin } from "lucide-react";
+import { Menu, X, Phone, Clock, MapPin, Calendar, Sparkles } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -14,11 +14,22 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const offset = 100; // Header height
+      const offset = 90;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
@@ -33,136 +44,168 @@ export default function Header() {
 
   return (
     <>
-      {/* Top Bar - Hidden on mobile, visible on desktop */}
-      <div className={`hidden lg:flex items-center justify-between px-12 lg:px-24 py-2.5 absolute top-0 left-0 w-full z-50 text-white/80 text-xs font-sans tracking-wide transition-all duration-300 ${isScrolled ? 'opacity-0 pointer-events-none translate-y-[-100%]' : 'opacity-100 translate-y-0'}`}>
-        <div className="flex items-center gap-6 max-w-[1400px] mx-auto w-full border-b border-white/10 pb-2.5 pt-2">
-          <div className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>Shop #5 Family Heaven, Shaheed e Millat Road</span>
+      {/* Top Luxury Announcement Bar */}
+      <div className={`hidden lg:block w-full bg-[#07111E] text-slate-300 text-xs font-sans border-b border-white/10 transition-all duration-300 relative z-50 ${isScrolled ? 'opacity-0 h-0 overflow-hidden py-0' : 'opacity-100 py-2.5'}`}>
+        <div className="max-w-[1400px] mx-auto px-8 md:px-12 flex items-center justify-between">
+          <div className="flex items-center gap-8 text-[13px]">
+            <div className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
+              <MapPin className="w-3.5 h-3.5 text-brand-accent" />
+              <span>Medical Arts Pavilion, Central Medical Boulevard</span>
+            </div>
+            <div className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
+              <Clock className="w-3.5 h-3.5 text-brand-accent" />
+              <span>Mon – Sat: 12:00 PM – 8:00 PM | Fri: 2:00 PM – 8:00 PM</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
-            <Clock className="w-3.5 h-3.5" />
-            <span>Mon - Sat: 12PM - 8PM | Fri: 2PM - 8PM</span>
-          </div>
-          <div className="ml-auto flex items-center gap-2 text-white font-medium hover:text-brand-light transition-colors cursor-pointer" onClick={() => scrollTo("book")}>
-            <Phone className="w-3.5 h-3.5" />
-            <span>Book Now</span>
+          <div className="flex items-center gap-6">
+            <a 
+              href="tel:+923232074800" 
+              className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-[13px]"
+            >
+              <Phone className="w-3.5 h-3.5 text-brand-accent" />
+              <span>Direct: 0323 2074800</span>
+            </a>
+            <span className="text-white/20">|</span>
+            <button 
+              onClick={() => scrollTo("book")} 
+              className="text-brand-accent hover:text-white transition-colors font-medium flex items-center gap-1.5 text-[13px] tracking-wide cursor-pointer"
+            >
+              <Sparkles className="w-3 h-3 text-brand-accent" />
+              <span>Schedule Visit</span>
+            </button>
           </div>
         </div>
       </div>
 
+      {/* Main Luxury Header */}
       <header 
-        className={`fixed left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled 
-            ? "top-0 bg-white/95 shadow-sm py-4 border-b border-slate-200/50" 
-            : "top-0 lg:top-[40px] bg-transparent py-5 md:py-6"
-        } px-6 md:px-12 lg:px-24`}
+            ? "top-0 bg-[#0B192C]/95 backdrop-blur-md shadow-lg shadow-black/10 py-4 border-b border-white/10" 
+            : "top-0 lg:top-[39px] bg-gradient-to-b from-[#07111E]/80 to-transparent py-6"
+        } px-6 md:px-12 lg:px-16`}
       >
         <div className="max-w-[1400px] mx-auto flex items-center justify-between">
           
-          {/* Logo */}
-          <button onClick={() => scrollTo("home")} className="flex items-center gap-3 group">
-            <div className={`relative w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-300 overflow-hidden ${isScrolled ? 'bg-brand-dark shadow-md' : 'bg-white/10 border border-white/20'}`}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={isScrolled ? "white" : "white"} strokeWidth="2" className="relative z-10"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          {/* Brand Logo with Fraunces Italic */}
+          <button onClick={() => scrollTo("home")} className="flex items-center gap-3 text-left group">
+            <div className="w-10 h-10 border border-brand-accent/40 bg-white/5 flex items-center justify-center transition-all duration-300 group-hover:border-brand-accent group-hover:bg-brand-accent/10">
+              <span className="font-serif italic text-xl text-brand-accent">A</span>
             </div>
-            <div className="flex flex-col items-start">
-              <span className={`text-xl md:text-2xl font-medium tracking-tight leading-none transition-colors duration-300 ${isScrolled ? 'text-slate-900' : 'text-white'}`}>AQ's Dental</span>
-              <span className={`text-[10px] uppercase tracking-[0.2em] font-semibold mt-1 transition-colors duration-300 ${isScrolled ? 'text-slate-500' : 'text-white/70'}`}>& Aesthetic Clinic</span>
+            <div className="flex flex-col">
+              <span className="text-xl md:text-2xl font-serif text-white tracking-tight leading-none">
+                Aura <span className="font-fraunces-italic font-normal text-brand-accent">Dental</span>
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.25em] font-medium text-slate-300/80 mt-1">
+                & Aesthetic Clinic
+              </span>
             </div>
           </button>
 
-          {/* Desktop Nav */}
-          <nav className={`hidden lg:flex items-center gap-10 px-8 py-3 rounded-full transition-all duration-300 ${isScrolled ? 'bg-slate-100/50' : 'bg-white/10 border border-white/20'}`}>
-            {['About', 'Services', 'Doctors', 'Reviews'].map((item) => (
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-9">
+            {[
+              { label: "About", id: "about" },
+              { label: "Treatments", id: "services" },
+              { label: "Specialists", id: "team" },
+              { label: "Experience", id: "experience" },
+              { label: "Patient Reviews", id: "reviews" },
+              { label: "FAQ", id: "faq" },
+            ].map((item) => (
               <button 
-                key={item}
-                onClick={() => scrollTo(item.toLowerCase())} 
-                className={`text-sm font-semibold transition-colors relative group ${isScrolled ? 'text-slate-600 hover:text-brand-dark' : 'text-white/80 hover:text-white'}`}
+                key={item.id}
+                onClick={() => scrollTo(item.id)} 
+                className="text-[13px] uppercase tracking-[0.15em] font-medium text-slate-200/90 hover:text-brand-accent transition-colors relative group py-2"
               >
-                {item}
-                <span className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 ease-out ${isScrolled ? 'bg-brand-blue' : 'bg-white'}`}></span>
+                {item.label}
+                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-brand-accent group-hover:w-full transition-all duration-300 ease-out"></span>
               </button>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Action CTAs */}
+          <div className="hidden sm:flex items-center gap-4">
             <button 
               onClick={() => scrollTo("book")}
-              className={`relative overflow-hidden px-8 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 group ${isScrolled ? 'bg-brand-dark text-white hover:bg-brand-blue' : 'bg-white text-brand-dark hover:bg-white/90 shadow-md'}`}
+              className="bg-brand-accent hover:bg-brand-accent-hover text-[#0B192C] px-6 py-2.5 text-xs uppercase tracking-[0.15em] font-semibold transition-all duration-300 flex items-center gap-2 shadow-md shadow-brand-accent/10 hover:shadow-brand-accent/20 cursor-pointer"
             >
-              <span className="relative z-10">Book Appointment</span>
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Book Appointment</span>
             </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Button */}
           <button 
-            className={`lg:hidden relative z-50 p-2.5 rounded-full transition-all shadow-sm ${isScrolled ? 'text-slate-800 bg-slate-100 hover:bg-slate-200' : 'text-white bg-white/10 border border-white/20 hover:bg-white/20'}`}
+            className="lg:hidden p-2 text-white border border-white/20 hover:border-brand-accent transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className={`w-5 h-5 ${isScrolled ? 'text-slate-900' : 'text-slate-900'}`} /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-6 h-6 text-brand-accent" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-white lg:hidden flex flex-col justify-center px-8"
+            className="fixed inset-0 z-40 bg-[#0B192C] lg:hidden flex flex-col justify-between px-8 pt-28 pb-10 overflow-y-auto"
           >
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.3 }}
-              className="flex flex-col gap-8"
-            >
-              {['About', 'Services', 'Doctors', 'Reviews'].map((item, i) => (
+            <div className="flex flex-col gap-6">
+              {[
+                { label: "About Clinic", id: "about" },
+                { label: "Treatments & Services", id: "services" },
+                { label: "Medical Specialists", id: "team" },
+                { label: "Clinical Standards", id: "experience" },
+                { label: "Patient Reviews", id: "reviews" },
+                { label: "Frequently Asked", id: "faq" },
+              ].map((item, i) => (
                 <motion.button 
-                  key={item}
+                  key={item.id}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.1 + (i * 0.05), duration: 0.3 }}
-                  onClick={() => scrollTo(item.toLowerCase())} 
-                  className="text-4xl font-light text-slate-900 text-left hover:text-brand-blue transition-colors"
+                  transition={{ delay: 0.05 * i, duration: 0.3 }}
+                  onClick={() => scrollTo(item.id)} 
+                  className="text-2xl font-serif text-white text-left hover:text-brand-accent transition-colors pb-3 border-b border-white/10 flex items-center justify-between"
                 >
-                  {item}
+                  <span>{item.label}</span>
+                  <span className="text-xs text-brand-accent font-sans">0{i + 1}</span>
                 </motion.button>
               ))}
               
-              <motion.button 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.3 }}
+              <button 
                 onClick={() => scrollTo("book")}
-                className="mt-8 bg-brand-dark text-white px-8 py-5 rounded-full text-lg font-medium w-full shadow-lg flex items-center justify-center gap-2"
+                className="mt-6 bg-brand-accent text-[#0B192C] py-4 px-6 text-sm uppercase tracking-[0.15em] font-semibold text-center flex items-center justify-center gap-2 shadow-lg"
               >
-                Book Appointment
-              </motion.button>
+                <Calendar className="w-4 h-4" />
+                Book Your Consultation
+              </button>
+            </div>
 
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.3 }}
-                className="mt-8 pt-8 border-t border-slate-200 flex flex-col gap-4 text-slate-500 font-sans"
-              >
-                <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-brand-blue" />
-                  <span className="text-sm">Mon - Sat: 12PM - 8PM | Fri: 2PM - 8PM</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-5 h-5 text-brand-blue shrink-0" />
-                  <span className="text-sm">Shop #5 Family Heaven, Shaheed e Millat Road</span>
-                </div>
-              </motion.div>
-            </motion.div>
+            <div className="pt-8 border-t border-white/10 text-xs text-slate-400 space-y-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-brand-accent shrink-0" />
+                <span>Medical Arts Pavilion, Central Medical Boulevard</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-brand-accent shrink-0" />
+                <span>Mon – Sat: 12PM – 8PM | Fri: 2PM – 8PM</span>
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <Phone className="w-4 h-4 text-brand-accent shrink-0" />
+                <a href="tel:+923232074800" className="text-white hover:text-brand-accent font-medium transition-colors">
+                  Call Clinic: 0323 2074800
+                </a>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
     </>
   );
 }
+
